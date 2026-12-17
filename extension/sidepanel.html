@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dia Agent Sidebar</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png" />
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="title-row">
+          <div class="tabs-switch" role="tablist">
+            <button id="chatTabBtn" class="seg-btn active" type="button" role="tab" aria-selected="true">Chat</button>
+            <button id="organizeTabBtn" class="seg-btn" type="button" role="tab" aria-selected="false">Organize</button>
+          </div>
+          <div class="top-actions">
+            <select id="threadSelect" class="thread-select" title="Switch saved thread"></select>
+            <button id="newChatBtn" class="icon-btn" type="button" title="Start new thread">+ New</button>
+            <button id="lockBtn" class="icon-btn hidden" type="button" title="Lock API key from memory">Lock</button>
+            <button id="settingsBtn" class="icon-btn" type="button" title="Open Settings window">Settings</button>
+            <button id="clearBtn" class="icon-btn" type="button" title="Delete or clear current thread">Clear</button>
+          </div>
+        </div>
+        <div class="page-row">
+          <div id="pagePill" class="page-pill" title="Active tab">Reading active tab…</div>
+          <span id="profileBadge" class="profile-badge hidden" title="Active Dia profile"></span>
+        </div>
+      </header>
+
+      <section id="unlockBar" class="unlock-bar hidden">
+        <div class="unlock-row">
+          <input id="unlockPassInput" type="password" placeholder="Vault locked — enter passphrase" autocomplete="current-password" />
+          <button id="unlockBtn" class="primary-btn" type="button">Unlock</button>
+        </div>
+        <div id="unlockStatus" class="status-text"></div>
+      </section>
+
+      <section id="setupBar" class="unlock-bar hidden">
+        <div class="unlock-row">
+          <span class="status-text" style="flex:1">No API key configured yet.</span>
+          <button id="setupSettingsBtn" class="primary-btn" type="button">Open Settings</button>
+        </div>
+      </section>
+
+      <section id="chatView" class="view">
+        <div id="chatScroll" class="chat-scroll-wrap">
+          <div id="emptyHero" class="empty-hero">
+            <div class="hero-mark" aria-hidden="true">✦</div>
+            <div class="hero-title">Ask anything about this page</div>
+            <div id="heroSubtitle" class="hero-sub">Ready to read your active tab, compare tabs, or organize your sidebar.</div>
+            <div class="hero-chips">
+              <button class="chip" type="button" data-skill="summarize">/summarize</button>
+              <button class="chip" type="button" data-skill="takeaways">/takeaways</button>
+              <button class="chip" type="button" data-skill="explain">/explain</button>
+              <button id="aiOrganizeChip" class="chip accent" type="button">/organize sidebar</button>
+            </div>
+            <div class="hero-hint">Type <code>@</code> to attach tabs, history, or bookmarks · <code>/</code> for skills · <code>⌘⇧E</code></div>
+          </div>
+          <main id="messages" class="messages"></main>
+        </div>
+
+        <footer class="composer">
+          <div id="autocompletePopover" class="autocomplete-popover hidden" role="listbox"></div>
+          <div class="composer-card">
+            <div id="attachedPills" class="attached-pills hidden"></div>
+            <textarea
+              id="promptInput"
+              rows="2"
+              placeholder="Ask anything — @ to cite tabs, / for skills"
+            ></textarea>
+            <div class="composer-bar">
+              <div class="context-bar">
+                <label class="pill-toggle" title="Include active page URL, headings, selected text, and visible text">
+                  <input id="includeText" type="checkbox" checked />
+                  <span>Page</span>
+                </label>
+                <label class="pill-toggle" title="Attach a screenshot of the active tab (for charts, PDFs, or layout)">
+                  <input id="includeScreenshot" type="checkbox" />
+                  <span>Shot</span>
+                </label>
+                <label class="pill-toggle" title="Include open tabs and groups for the target profile in chat">
+                  <input id="includeSidebar" type="checkbox" />
+                  <span>Tabs</span>
+                </label>
+                <label id="webSearchToggleWrap" class="pill-toggle hidden" title="Allow Claude built-in live web search with citations">
+                  <input id="includeWebSearch" type="checkbox" />
+                  <span>Web</span>
+                </label>
+              </div>
+              <div class="composer-right">
+                <select id="modelQuickSelect" class="model-select hidden" title="Claude model"></select>
+                <button id="sendBtn" class="send-circle-btn" type="button" title="Send (Enter)">↑</button>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <section id="organizeView" class="view hidden">
+        <div class="org-toolbar">
+          <div id="orgStats" class="org-stats">Loading sidebar…</div>
+          <div class="org-toolbar-actions">
+            <button id="undoOrgBtn" class="icon-btn hidden" type="button">Undo</button>
+            <button id="orgRefreshBtn" class="icon-btn" type="button">Refresh</button>
+            <button id="aiPlanBtn" class="primary-btn" type="button">AI Organize Plan</button>
+          </div>
+        </div>
+        <div id="organizeStatus" class="banner hidden"></div>
+        <div id="organizeBody" class="org-body"></div>
+      </section>
+    </div>
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

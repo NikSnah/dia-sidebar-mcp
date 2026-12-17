@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="52%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <radialGradient id="sparkGlow" cx="72%" cy="50%" r="28%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Squircle badge -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bgGrad)" />
+  <rect x="4.5" y="4.5" width="119" height="119" rx="27.5" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1" />
+
+  <!-- Subtle radial highlight behind AI spark -->
+  <circle cx="84" cy="64" r="32" fill="url(#sparkGlow)" />
+
+  <!-- Frosted browser frame -->
+  <rect x="20" y="26" width="88" height="76" rx="14" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.72" stroke-width="3" />
+
+  <!-- Left sidebar rail -->
+  <path d="M34 26 H50 V102 H34 A14 14 0 0 1 20 88 V40 A14 14 0 0 1 34 26 Z" fill="#0f172a" fill-opacity="0.28" />
+  <line x1="50" y1="27.5" x2="50" y2="100.5" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2" />
+
+  <!-- Sidebar tab pills -->
+  <rect x="26" y="38" width="18" height="7" rx="3.5" fill="#ffffff" />
+  <rect x="26" y="53" width="15" height="6" rx="3" fill="#ffffff" fill-opacity="0.65" />
+  <rect x="26" y="67" width="18" height="6" rx="3" fill="#ffffff" fill-opacity="0.65" />
+
+  <!-- 4-point AI spark in right canvas (center: x=79, y=64) -->
+  <path
+    d="M79 42 Q81.5 61.5 101 64 Q81.5 66.5 79 86 Q76.5 66.5 57 64 Q76.5 61.5 79 42 Z"
+    fill="#ffffff"
+  />
+</svg>

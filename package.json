@@ -1,0 +1,48 @@
+{
+  "name": "dia-sidebar-mcp",
+  "version": "0.1.0",
+  "description": "MCP server and AI side panel extension for reading, searching and organizing the Dia browser sidebar on macOS",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "dia",
+    "dia-browser",
+    "browser-extension",
+    "tabs",
+    "macos",
+    "claude"
+  ],
+  "homepage": "https://github.com/NikSnah/dia-sidebar-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/NikSnah/dia-sidebar-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NikSnah/dia-sidebar-mcp.git"
+  },
+  "license": "MIT",
+  "author": "NikSnah",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc && ([ \"$(uname)\" = \"Darwin\" ] && swiftc -O -module-cache-path /tmp/dia-swift-cache src/dia-ax-tree.swift -o dist/dia-ax-tree || true)",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:e2e": "node --test test/e2e/extension.e2e.mjs",
+    "eval": "node eval/run-eval.mjs",
+    "install-native-host": "node scripts/install-native-host.mjs",
+    "watch-logs": "node scripts/watch-logs.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.5",
+    "playwright-core": "^1.66.0",
+    "typescript": "^5.9.3"
+  }
+}

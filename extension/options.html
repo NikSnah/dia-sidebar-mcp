@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dia Agent Sidebar — Settings</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png" />
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="options-wrap">
+      <header class="options-header">
+        <div>
+          <h1 class="options-title">Dia Agent Sidebar Settings</h1>
+          <p class="status-text">Configure your API endpoint and encrypted key vault.</p>
+        </div>
+        <div class="top-actions">
+          <button id="openDebugBtn" class="icon-btn" type="button">Open Debugger</button>
+          <span id="vaultBadge" class="badge">Checking…</span>
+        </div>
+      </header>
+
+      <section class="org-section">
+        <div class="org-section-title">Endpoint</div>
+        <label class="field">
+          <span>Provider</span>
+          <select id="providerSelect">
+            <option value="anthropic">Anthropic Claude API (Agent Harness)</option>
+            <option value="openai">OpenAI-compatible (OpenAI / Ollama / OpenRouter)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span id="baseUrlLabel">API Base URL</span>
+          <input id="baseUrlInput" type="url" placeholder="https://api.anthropic.com/v1" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Model</span>
+            <input id="modelInput" type="text" list="claudeModelList" placeholder="claude-sonnet-4-6" />
+            <datalist id="claudeModelList">
+              <option value="claude-haiku-4-5">Haiku 4.5 (fast)</option>
+              <option value="claude-sonnet-4-6">Sonnet 4.6 (deep)</option>
+              <option value="claude-haiku-5-5">Haiku 5.5 (fast)</option>
+              <option value="claude-sonnet-5-5">Sonnet 5.5 (deep)</option>
+            </datalist>
+          </label>
+          <label class="field">
+            <span>Max page chars</span>
+            <input id="maxCharsInput" type="number" min="500" max="100000" step="500" />
+          </label>
+        </div>
+        <label class="field">
+          <span>System Prompt</span>
+          <textarea id="systemPromptInput" rows="3"></textarea>
+        </label>
+        <div class="settings-footer">
+          <button id="saveEndpointBtn" class="primary-btn" type="button">Save endpoint</button>
+          <button id="testEndpointBtn" class="icon-btn" type="button">Test connection</button>
+          <span id="endpointStatus" class="status-text"></span>
+        </div>
+      </section>
+
+      <section class="org-section">
+        <div class="org-section-title">API Key Vault</div>
+        <p class="status-text">
+          Stored keys are never pre-filled into the page or saved as plaintext on disk.
+        </p>
+
+        <div id="nativeHostBox" class="unlock-box">
+          <div class="org-section-head">
+            <span class="org-section-title">Native Companion (macOS Keychain &amp; MCP Bridge)</span>
+            <span id="nativeBadge" class="badge">Checking…</span>
+          </div>
+          <div id="nativeInstallHint" class="status-text"></div>
+        </div>
+
+        <div id="unlockCard" class="unlock-box hidden">
+          <label class="field">
+            <span>Unlock existing encrypted key</span>
+            <input id="unlockPassInput" type="password" placeholder="Enter vault passphrase" autocomplete="current-password" />
+          </label>
+          <div class="settings-footer">
+            <button id="unlockBtn" class="primary-btn" type="button">Unlock for session</button>
+            <span id="unlockStatus" class="status-text"></span>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>New API Key (leave blank to keep existing)</span>
+          <input id="apiKeyInput" type="password" placeholder="sk-ant-… or sk-… (leave blank to keep existing)" autocomplete="new-password" />
+        </label>
+
+        <div class="radio-group">
+          <label class="toggle">
+            <input type="radio" name="keyMode" value="encrypted" checked />
+            <span>Encrypt &amp; save to disk with passphrase (AES-256-GCM)</span>
+          </label>
+          <label class="toggle">
+            <input type="radio" name="keyMode" value="keychain" id="keychainModeRadio" disabled />
+            <span>macOS Keychain (via Native Companion — zero passphrase)</span>
+          </label>
+          <label class="toggle">
+            <input type="radio" name="keyMode" value="session" />
+            <span>Session only (memory only — cleared when Dia closes)</span>
+          </label>
+        </div>
+
+        <label id="passphraseField" class="field">
+          <span>Vault Passphrase (min 12 characters)</span>
+          <input id="passphraseInput" type="password" placeholder="Passphrase to encrypt key on disk" autocomplete="new-password" />
+        </label>
+
+        <div class="settings-footer">
+          <button id="saveKeyBtn" class="primary-btn" type="button">Save API key</button>
+          <button id="lockBtn" class="icon-btn hidden" type="button">Lock now</button>
+          <button id="deleteKeyBtn" class="icon-btn danger-btn hidden" type="button">Delete saved key</button>
+          <span id="keyStatus" class="status-text"></span>
+        </div>
+      </section>
+
+      <section class="org-section">
+        <div class="org-section-title">Personalization &amp; Memory</div>
+        <p class="status-text">
+          Shared with the assistant as your profile/preferences. Also updated when you tell Dia Agent to remember a fact.
+        </p>
+        <label class="field">
+          <span>About me (role, stack, tone preferences)</span>
+          <textarea id="aboutMeInput" rows="3" placeholder="e.g., CS student & backend engineer on macOS. Be ultra-direct and prefer TypeScript examples."></textarea>
+        </label>
+        <div class="settings-footer">
+          <button id="saveMemoryBtn" class="primary-btn" type="button">Save profile</button>
+          <span id="memoryStatus" class="status-text"></span>
+        </div>
+        <div id="memoryFactsList" class="fact-list"></div>
+      </section>
+
+      <section class="org-section">
+        <div class="org-section-title">Custom Skills (<code>/slash</code>)</div>
+        <p class="status-text">
+          Type <code>/slug</code> in chat to invoke reusable prompts. Use <code>{{input}}</code> where extra text should go.
+        </p>
+        <div id="customSkillsList" class="skill-list"></div>
+        <div class="field-row">
+          <label class="field">
+            <span>Slug (letters, numbers, hyphens)</span>
+            <input id="skillSlugInput" type="text" placeholder="standup" />
+          </label>
+          <label class="field">
+            <span>Short description</span>
+            <input id="skillLabelInput" type="text" placeholder="Daily status update" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Prompt template</span>
+          <textarea id="skillPromptInput" rows="2" placeholder="Turn these tabs or notes into 3 bullet standup points: {{input}}"></textarea>
+        </label>
+        <div class="settings-footer">
+          <button id="addSkillBtn" class="primary-btn" type="button">Save skill</button>
+          <span id="skillsStatus" class="status-text"></span>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

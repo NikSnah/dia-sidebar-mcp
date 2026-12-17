@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dia Agent Sidebar — Local Debugger</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png" />
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="debug-wrap">
+      <header class="options-header">
+        <div>
+          <h1 class="options-title">Dia Agent Sidebar — Local Debugger</h1>
+          <p class="status-text">Live diagnostics, zero-cost probes, and secret-redacted extension logs.</p>
+        </div>
+        <div class="top-actions">
+          <button id="diagBtn" class="primary-btn" type="button">Run Diagnostics</button>
+          <button id="copyReportBtn" class="icon-btn" type="button">Copy Report</button>
+          <button id="downloadLogsBtn" class="icon-btn" type="button">Download JSON</button>
+          <button id="clearLogsBtn" class="icon-btn danger-btn" type="button">Clear Logs</button>
+        </div>
+      </header>
+
+      <section class="org-section">
+        <div class="org-section-head">
+          <span class="org-section-title">Runtime &amp; Dia MV3 Capabilities</span>
+          <span id="debugStatus" class="status-text">Loading…</span>
+        </div>
+        <div id="diagGrid" class="diag-grid"></div>
+        <pre id="diagSummary" class="probe-output hidden"></pre>
+      </section>
+
+      <section class="org-section">
+        <div class="org-section-head">
+          <span class="org-section-title">Live Probes (zero LLM cost)</span>
+          <span id="probeStatus" class="status-text"></span>
+        </div>
+        <div class="chips">
+          <button id="probePageBtn" class="chip" type="button">Probe Active Page DOM</button>
+          <button id="probeShotBtn" class="chip" type="button">Probe Screenshot</button>
+          <button id="probeSidebarBtn" class="chip" type="button">Probe Sidebar State</button>
+          <button id="probeNativeBtn" class="chip" type="button">Probe Native Companion</button>
+        </div>
+        <pre id="probeOutput" class="probe-output hidden"></pre>
+      </section>
+
+      <section class="org-section">
+        <div class="org-section-head">
+          <span class="org-section-title">Event Log Stream (<span id="logCount">0</span>)</span>
+          <div class="top-actions">
+            <label class="toggle">
+              <input id="liveWatchToggle" type="checkbox" />
+              <span>Stream to local watcher (127.0.0.1:47821)</span>
+            </label>
+            <label class="toggle">
+              <input id="verboseToggle" type="checkbox" />
+              <span>Verbose debug events</span>
+            </label>
+          </div>
+        </div>
+        <div class="debug-filters">
+          <select id="levelFilter" aria-label="Filter by level">
+            <option value="all">All levels</option>
+            <option value="error">Error</option>
+            <option value="warn">Warn</option>
+            <option value="info">Info</option>
+            <option value="debug">Debug</option>
+          </select>
+          <select id="sourceFilter" aria-label="Filter by source">
+            <option value="all">All sources</option>
+            <option value="background">background</option>
+            <option value="sidepanel">sidepanel</option>
+            <option value="agent">agent</option>
+            <option value="options">options</option>
+          </select>
+          <input id="searchFilter" type="search" placeholder="Search event or detail…" />
+        </div>
+        <div id="logList" class="log-list"></div>
+      </section>
+    </div>
+    <script type="module" src="debug.js"></script>
+  </body>
+</html>
